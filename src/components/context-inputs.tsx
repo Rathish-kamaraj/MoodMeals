@@ -67,10 +67,10 @@ export default function ContextInputs({ weather, setWeather, externalFactors, se
         {isLoading ? (
             <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Generating Your Vibe...
+                Getting your meal...
             </>
         ) : (
-            'Get Vibe'
+            'Get Meal'
         )}
       </Button>
     </div>
