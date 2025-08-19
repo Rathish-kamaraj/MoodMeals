@@ -57,13 +57,6 @@ export default function ResultsDisplay({ results, selectedMood }: ResultsDisplay
         <ResultCard 
           icon={<Music className="text-accent h-6 w-6" />} 
           title="Music Genie"
-          footer={
-            <Button asChild className="w-full bg-accent hover:bg-accent/90">
-              <a href={results.music.playlistUrl} target="_blank" rel="noopener noreferrer">
-                Listen Now
-              </a>
-            </Button>
-          }
         >
           <p className="text-muted-foreground">{results.music.playlistDescription}</p>
         </ResultCard>
@@ -71,15 +64,6 @@ export default function ResultsDisplay({ results, selectedMood }: ResultsDisplay
         <ResultCard 
           icon={<Utensils className="text-primary h-6 w-6" />} 
           title="Culinary Companion"
-          footer={
-            results.meal.recipeLink ? (
-              <Button asChild className="w-full">
-                <a href={results.meal.recipeLink} target="_blank" rel="noopener noreferrer">
-                  Get Recipe
-                </a>
-              </Button>
-            ) : null
-          }
         >
           <p className="text-muted-foreground">{results.meal.mealSuggestion}</p>
         </ResultCard>
