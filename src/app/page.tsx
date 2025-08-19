@@ -67,7 +67,7 @@ export default function Home() {
       <main className="w-full max-w-4xl mx-auto flex flex-col items-center gap-8 md:gap-12">
         <header className="text-center">
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-headline bg-gradient-to-r from-primary to-accent text-transparent bg-clip-text">
-            Mood Meals 😋
+            Mood Meals
           </h1>
           <p className="mt-2 text-lg sm:text-xl text-muted-foreground">
             How are you feeling today? Select a mood to get a meal suggestion.
