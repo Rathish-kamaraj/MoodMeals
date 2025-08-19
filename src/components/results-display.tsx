@@ -1,11 +1,9 @@
 
 "use client";
 
-import { Utensils, Share2, ArrowUpRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Utensils, ArrowUpRight } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import { useToast } from "@/hooks/use-toast";
 import type { CulinaryCompanionOutput } from '@/ai/flows/culinary-companion';
 import type { Mood } from './mood-selector';
 
@@ -17,37 +15,6 @@ interface ResultsDisplayProps {
 }
 
 export default function ResultsDisplay({ results, selectedMood }: ResultsDisplayProps) {
-  const { toast } = useToast();
-
-  const handleShare = async () => {
-    if (!selectedMood || !results.meal.mealSuggestions.length) return;
-
-    const shareText = `Feeling ${selectedMood}, and Mood Meals suggested:\n\n${results.meal.mealSuggestions.map(s => `🍴 ${s.mealName}`).join('\n')}\n\nCheck out Mood Meals!`;
-    
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: 'My Mood Meals Recommendation',
-          text: shareText,
-          url: window.location.href,
-        })
-      } catch (error) {
-        console.error("Sharing failed:", error);
-        toast({
-          title: "Could not share",
-          description: "Sharing was cancelled or is not supported.",
-          variant: "destructive",
-        });
-      }
-    } else {
-      navigator.clipboard.writeText(shareText).then(() => {
-        toast({
-          title: "Copied to clipboard!",
-          description: "You can now share your meal suggestion.",
-        });
-      });
-    }
-  };
 
   return (
     <section className="w-full max-w-4xl animate-in fade-in-0 slide-in-from-bottom-10 duration-500">
@@ -55,10 +22,6 @@ export default function ResultsDisplay({ results, selectedMood }: ResultsDisplay
         <h2 className="text-2xl sm:text-3xl font-bold font-headline">
           Your <span className="text-primary">{selectedMood}</span> Meal Ideas
         </h2>
-        <Button onClick={handleShare} variant="outline" size="sm">
-          <Share2 className="mr-2 h-4 w-4" />
-          Share
-        </Button>
       </div>
        <Carousel className="w-full">
         <CarouselContent>
