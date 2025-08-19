@@ -23,7 +23,7 @@ export default function ContextInputs({ weather, setWeather, externalFactors, se
     <div className="w-full max-w-md space-y-6 animate-in fade-in-0 slide-in-from-bottom-10 duration-500">
       <div className="space-y-2">
         <Label className="text-lg font-semibold">What's the weather like?</Label>
-        <p className="text-sm text-muted-foreground">Let us know the weather to tailor your meal suggestion.</p>
+        <p className="text-sm text-muted-foreground">Let us know the weather to tailor your suggestions.</p>
         <RadioGroup
           value={weather}
           onValueChange={setWeather}
@@ -31,7 +31,7 @@ export default function ContextInputs({ weather, setWeather, externalFactors, se
           disabled={isLoading}
         >
           {weatherOptions.map((option) => (
-            <Card key={option} className={`cursor-pointer ${weather === option ? 'ring-2 ring-primary' : ''}`}>
+            <Card key={option} className={`cursor-pointer transition-colors ${weather === option ? 'ring-2 ring-primary bg-primary/10' : 'hover:bg-muted/50'}`}>
               <CardContent className="p-0">
                 <Label className="flex items-center gap-2 cursor-pointer p-3">
                   <RadioGroupItem value={option} id={`weather-${option}`} className="sr-only" />
@@ -44,7 +44,7 @@ export default function ContextInputs({ weather, setWeather, externalFactors, se
       </div>
       <div className="space-y-2">
         <Label className="text-lg font-semibold">Any other factors?</Label>
-        <p className="text-sm text-muted-foreground">Tell us anything else that might affect your cravings.</p>
+        <p className="text-sm text-muted-foreground">Tell us anything else that might affect your mood.</p>
         <RadioGroup
           value={externalFactors}
           onValueChange={setExternalFactors}
@@ -52,7 +52,7 @@ export default function ContextInputs({ weather, setWeather, externalFactors, se
           disabled={isLoading}
         >
           {healthFactorOptions.map((option) => (
-            <Card key={option} className={`cursor-pointer ${externalFactors === option ? 'ring-2 ring-primary' : ''}`}>
+            <Card key={option} className={`cursor-pointer transition-colors ${externalFactors === option ? 'ring-2 ring-primary bg-primary/10' : 'hover:bg-muted/50'}`}>
               <CardContent className="p-0">
                 <Label className="flex items-center gap-2 cursor-pointer p-3">
                   <RadioGroupItem value={option} id={`factor-${option}`} className="sr-only" />
@@ -63,14 +63,14 @@ export default function ContextInputs({ weather, setWeather, externalFactors, se
           ))}
         </RadioGroup>
       </div>
-      <Button onClick={onSubmit} disabled={isLoading} className="w-full" size="lg">
+      <Button onClick={onSubmit} disabled={isLoading} className="w-full bg-accent hover:bg-accent/90 text-accent-foreground" size="lg">
         {isLoading ? (
             <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Finding your meals...
+                Generating Your Vibe...
             </>
         ) : (
-            'Get Meal Ideas'
+            'Get Vibe'
         )}
       </Button>
     </div>

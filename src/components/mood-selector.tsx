@@ -24,7 +24,7 @@ export default function MoodSelector({ selectedMood, onMoodSelect }: MoodSelecto
           <Card
             key={mood.name}
             onClick={() => onMoodSelect(mood.name)}
-            className={`cursor-pointer transition-all duration-300 ease-in-out hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-2 ${selectedMood === mood.name ? 'ring-2 ring-primary scale-105 shadow-lg shadow-primary/30' : 'ring-0'}`}
+            className={`cursor-pointer transition-all duration-300 ease-in-out hover:shadow-xl hover:shadow-primary/30 hover:-translate-y-2 ${selectedMood === mood.name ? 'ring-2 ring-primary scale-105 shadow-xl shadow-primary/40' : 'ring-0'}`}
           >
             <CardContent className="flex flex-col items-center justify-center p-6 gap-4">
               <div className={mood.color}>{mood.icon}</div>
