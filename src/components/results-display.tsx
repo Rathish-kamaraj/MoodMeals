@@ -4,6 +4,7 @@
 import { Utensils, Share2, ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { useToast } from "@/hooks/use-toast";
 import type { CulinaryCompanionOutput } from '@/ai/flows/culinary-companion';
 import type { Mood } from './mood-selector';
@@ -19,9 +20,9 @@ export default function ResultsDisplay({ results, selectedMood }: ResultsDisplay
   const { toast } = useToast();
 
   const handleShare = () => {
-    if (!selectedMood || !results) return;
+    if (!selectedMood || !results.meal.mealSuggestions.length) return;
 
-    const shareText = `Feeling ${selectedMood}, and Culinary Companion suggested:\n\n🍴 Meal: ${results.meal.mealSuggestion}\n\nCheck out Culinary Companion!`;
+    const shareText = `Feeling ${selectedMood}, and Culinary Companion suggested:\n\n${results.meal.mealSuggestions.map(s => `🍴 ${s.mealName}`).join('\n')}\n\nCheck out Culinary Companion!`;
     
     if (navigator.share) {
       navigator.share({
@@ -43,22 +44,30 @@ export default function ResultsDisplay({ results, selectedMood }: ResultsDisplay
     <section className="w-full max-w-md animate-in fade-in-0 slide-in-from-bottom-10 duration-500">
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-2xl sm:text-3xl font-bold font-headline">
-          Your <span className="text-primary">{selectedMood}</span> Meal
+          Your <span className="text-primary">{selectedMood}</span> Meal Ideas
         </h2>
         <Button onClick={handleShare} variant="outline" size="sm">
           <Share2 className="mr-2 h-4 w-4" />
           Share
         </Button>
       </div>
-      <div className="grid md:grid-cols-1 gap-6">
-        <ResultCard
-          icon={<Utensils className="text-primary h-6 w-6" />}
-          title="Culinary Companion"
-          url={results.meal.recipeLink}
-        >
-          <p className="text-muted-foreground">{results.meal.mealSuggestion}</p>
-        </ResultCard>
-      </div>
+       <Carousel className="w-full">
+        <CarouselContent>
+            {results.meal.mealSuggestions.map((suggestion, index) => (
+                <CarouselItem key={index}>
+                    <ResultCard
+                      icon={<Utensils className="text-primary h-6 w-6" />}
+                      title={suggestion.mealName}
+                      url={suggestion.recipeLink}
+                    >
+                      <p className="text-muted-foreground">{suggestion.mealDescription}</p>
+                    </ResultCard>
+                </CarouselItem>
+            ))}
+        </CarouselContent>
+        <CarouselPrevious />
+        <CarouselNext />
+      </Carousel>
     </section>
   );
 }
@@ -76,7 +85,7 @@ const ResultCard = ({ icon, title, url, children }: { icon: React.ReactNode; tit
 
   return (
     <CardComponent {...cardProps}>
-      <Card className="flex flex-col bg-card/80 backdrop-blur-sm h-full">
+      <Card className="flex flex-col bg-card/80 backdrop-blur-sm h-full min-h-[150px]">
         <CardHeader className="flex flex-row items-center gap-4 space-y-0 pb-2">
           {icon}
           <CardTitle className="text-xl font-headline">{title}</CardTitle>

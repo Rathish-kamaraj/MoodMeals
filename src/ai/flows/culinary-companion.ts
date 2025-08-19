@@ -21,8 +21,11 @@ const CulinaryCompanionInputSchema = z.object({
 export type CulinaryCompanionInput = z.infer<typeof CulinaryCompanionInputSchema>;
 
 const CulinaryCompanionOutputSchema = z.object({
-  mealSuggestion: z.string().describe('A meal suggestion that complements the user provided mood.'),
-  recipeLink: z.string().optional().describe('A link to the recipe for the suggested meal, if available.'),
+  mealSuggestions: z.array(z.object({
+    mealName: z.string().describe('The name of the meal.'),
+    mealDescription: z.string().describe('A short description of the meal.'),
+    recipeLink: z.string().optional().describe('A link to the recipe for the suggested meal, if available.'),
+  })).describe('A list of three meal suggestions that complement the user provided mood.')
 });
 export type CulinaryCompanionOutput = z.infer<typeof CulinaryCompanionOutputSchema>;
 
@@ -36,7 +39,7 @@ const prompt = ai.definePrompt({
   output: {schema: CulinaryCompanionOutputSchema},
   prompt: `You are a culinary expert who provides meal suggestions based on the user's mood, the weather, and other factors.
 
-  Suggest a meal that is appropriate for the user's current mood and situation. Consider the weather and any other context provided.
+  Suggest three different meals that are appropriate for the user's current mood and situation. For each meal, provide a name, a short description, and an optional recipe link. Consider the weather and any other context provided.
 
   Mood: {{{mood}}}
   {{#if weather}}Weather: {{{weather}}}{{/if}}
