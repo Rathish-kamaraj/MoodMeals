@@ -24,7 +24,7 @@ const CulinaryCompanionOutputSchema = z.object({
   mealSuggestions: z.array(z.object({
     mealName: z.string().describe('The name of the meal.'),
     mealDescription: z.string().describe('A short description of the meal.'),
-    recipeLink: z.string().optional().describe('A URL to search for the recipe on a recipe book website.'),
+    recipeLink: z.string().optional().describe('A direct URL to a recipe for the meal on a popular recipe website.'),
   })).describe('A list of three meal suggestions that complement the user provided mood.')
 });
 export type CulinaryCompanionOutput = z.infer<typeof CulinaryCompanionOutputSchema>;
@@ -40,7 +40,7 @@ const prompt = ai.definePrompt({
   prompt: `You are a culinary expert who provides meal suggestions based on the user's mood, the weather, and other factors.
 
   Suggest three different meals that are appropriate for the user's current situation. For each meal, provide a name, and a short description.
-  For the recipeLink, you must provide a search URL on recipebooks.com to find a recipe for the meal. For example, if the meal is "Chicken Soup", the recipeLink should be "https://www.recipebooks.com/search?q=Chicken+Soup+recipe".
+  For the recipeLink, you must provide a direct link to a recipe on a popular recipe website (like allrecipes.com, foodnetwork.com, or bonappetit.com).
 
   Mood: {{{mood}}}
   {{#if weather}}Weather: {{{weather}}}{{/if}}
