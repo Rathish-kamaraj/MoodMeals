@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'VibeVerse',
-  description: 'Transform your mood with AI-powered music, meals, and motivation.',
+  title: 'Culinary Companion',
+  description: 'AI-Driven Meal Suggestions based on your mood.',
 };
 
 export default function RootLayout({
