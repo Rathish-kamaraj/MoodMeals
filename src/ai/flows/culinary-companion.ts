@@ -40,7 +40,7 @@ const prompt = ai.definePrompt({
   prompt: `You are a culinary expert who provides meal suggestions based on the user's mood, the weather, and other factors.
 
   Suggest three different meals that are appropriate for the user's current situation. For each meal, provide a name, and a short description.
-  For the recipeLink, you must provide a direct link to a recipe on a popular recipe website (like allrecipes.com, foodnetwork.com, or bonappetit.com).
+  For the recipeLink, you must search for a recipe on a popular recipe website (like allrecipes.com, foodnetwork.com, or bonappetit.com) and provide a valid, direct URL.
 
   Mood: {{{mood}}}
   {{#if weather}}Weather: {{{weather}}}{{/if}}
