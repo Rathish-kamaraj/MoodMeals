@@ -19,17 +19,26 @@ interface ResultsDisplayProps {
 export default function ResultsDisplay({ results, selectedMood }: ResultsDisplayProps) {
   const { toast } = useToast();
 
-  const handleShare = () => {
+  const handleShare = async () => {
     if (!selectedMood || !results.meal.mealSuggestions.length) return;
 
     const shareText = `Feeling ${selectedMood}, and Mood Meals suggested:\n\n${results.meal.mealSuggestions.map(s => `🍴 ${s.mealName}`).join('\n')}\n\nCheck out Mood Meals!`;
     
     if (navigator.share) {
-      navigator.share({
-        title: 'My Mood Meals Recommendation',
-        text: shareText,
-        url: window.location.href,
-      }).catch(console.error);
+      try {
+        await navigator.share({
+          title: 'My Mood Meals Recommendation',
+          text: shareText,
+          url: window.location.href,
+        })
+      } catch (error) {
+        console.error("Sharing failed:", error);
+        toast({
+          title: "Could not share",
+          description: "Sharing was cancelled or is not supported.",
+          variant: "destructive",
+        });
+      }
     } else {
       navigator.clipboard.writeText(shareText).then(() => {
         toast({
@@ -41,7 +50,7 @@ export default function ResultsDisplay({ results, selectedMood }: ResultsDisplay
   };
 
   return (
-    <section className="w-full max-w-md animate-in fade-in-0 slide-in-from-bottom-10 duration-500">
+    <section className="w-full max-w-4xl animate-in fade-in-0 slide-in-from-bottom-10 duration-500">
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-2xl sm:text-3xl font-bold font-headline">
           Your <span className="text-primary">{selectedMood}</span> Meal Ideas
