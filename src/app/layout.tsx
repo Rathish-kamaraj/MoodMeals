@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Culinary Companion',
+  title: 'Mood Meals',
   description: 'AI-Driven Meal Suggestions based on your mood.',
 };
 

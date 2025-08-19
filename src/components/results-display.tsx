@@ -22,11 +22,11 @@ export default function ResultsDisplay({ results, selectedMood }: ResultsDisplay
   const handleShare = () => {
     if (!selectedMood || !results.meal.mealSuggestions.length) return;
 
-    const shareText = `Feeling ${selectedMood}, and Culinary Companion suggested:\n\n${results.meal.mealSuggestions.map(s => `🍴 ${s.mealName}`).join('\n')}\n\nCheck out Culinary Companion!`;
+    const shareText = `Feeling ${selectedMood}, and Mood Meals suggested:\n\n${results.meal.mealSuggestions.map(s => `🍴 ${s.mealName}`).join('\n')}\n\nCheck out Mood Meals!`;
     
     if (navigator.share) {
       navigator.share({
-        title: 'My Culinary Companion Recommendation',
+        title: 'My Mood Meals Recommendation',
         text: shareText,
         url: window.location.href,
       }).catch(console.error);
