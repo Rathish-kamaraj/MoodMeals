@@ -99,9 +99,6 @@ export default function Home() {
         {isLoading && <LoadingSkeletons />}
         {results && !isLoading && <ResultsDisplay results={results} selectedMood={selectedMood} />}
       </main>
-      <footer className="mt-12 text-center text-muted-foreground text-sm">
-        <p>Powered by Firebase & GenAI. Get meal suggestions for your mood.</p>
-      </footer>
     </div>
   );
 }
