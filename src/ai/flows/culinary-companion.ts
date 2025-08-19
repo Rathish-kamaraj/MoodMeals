@@ -33,14 +33,33 @@ export async function culinaryCompanion(input: CulinaryCompanionInput): Promise<
   return culinaryCompanionFlow(input);
 }
 
+const findRecipeTool = ai.defineTool(
+    {
+        name: 'findRecipe',
+        description: 'Find a recipe on allrecipes.com',
+        inputSchema: z.object({
+            query: z.string().describe('The search query for the recipe.'),
+        }),
+        outputSchema: z.object({
+            url: z.string().describe('The URL of the recipe search results page.'),
+        }),
+    },
+    async (input) => {
+        return {
+            url: `https://www.allrecipes.com/search?q=${encodeURIComponent(input.query)}`
+        };
+    }
+);
+
 const prompt = ai.definePrompt({
   name: 'culinaryCompanionPrompt',
   input: {schema: CulinaryCompanionInputSchema},
   output: {schema: CulinaryCompanionOutputSchema},
+  tools: [findRecipeTool],
   prompt: `You are a culinary expert who provides meal suggestions based on the user's mood, the weather, and other factors.
 
   Suggest three different meals that are appropriate for the user's current situation. For each meal, provide a name, and a short description.
-  For the recipeLink, you must search for a recipe on a popular recipe website (like allrecipes.com, foodnetwork.com, or bonappetit.com) and provide a valid, direct URL.
+  For each meal suggestion, use the findRecipe tool to generate a search link for a recipe.
 
   Mood: {{{mood}}}
   {{#if weather}}Weather: {{{weather}}}{{/if}}
