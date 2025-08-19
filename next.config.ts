@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  serverActions: {
+    allowedOrigins: ['localhost:9002', '127.0.0.1:9002'],
+  },
 };
 
 export default nextConfig;
