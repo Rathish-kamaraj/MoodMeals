@@ -7,12 +7,7 @@ export default function LoadingSkeletons() {
        <div className="flex justify-between items-center mb-4">
          <Skeleton className="h-8 w-48" />
       </div>
-      <div className="grid grid-cols-3 gap-2">
-        <Skeleton className="h-10 w-full" />
-        <Skeleton className="h-10 w-full" />
-        <Skeleton className="h-10 w-full" />
-      </div>
-
+      
       <Card>
         <CardHeader className="flex flex-row items-center gap-4 space-y-0 pb-2">
           <Skeleton className="h-8 w-8 rounded-full" />
