@@ -1,8 +1,9 @@
+
 "use client";
 
-import { Music, Utensils, Sparkles, Share2 } from 'lucide-react';
+import { Music, Utensils, Sparkles, Share2, ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from "@/hooks/use-toast";
 import type { AffirmationAlchemistOutput } from '@/ai/flows/affirmation-alchemist';
 import type { CulinaryCompanionOutput } from '@/ai/flows/culinary-companion';
@@ -54,22 +55,24 @@ export default function ResultsDisplay({ results, selectedMood }: ResultsDisplay
         </Button>
       </div>
       <div className="grid md:grid-cols-3 gap-6">
-        <ResultCard 
-          icon={<Music className="text-accent h-6 w-6" />} 
+        <ResultCard
+          icon={<Music className="text-accent h-6 w-6" />}
           title="Music Genie"
+          url={results.music.playlistUrl}
         >
           <p className="text-muted-foreground">{results.music.playlistDescription}</p>
         </ResultCard>
 
-        <ResultCard 
-          icon={<Utensils className="text-primary h-6 w-6" />} 
+        <ResultCard
+          icon={<Utensils className="text-primary h-6 w-6" />}
           title="Culinary Companion"
+          url={results.meal.recipeLink}
         >
           <p className="text-muted-foreground">{results.meal.mealSuggestion}</p>
         </ResultCard>
         
-        <ResultCard 
-          icon={<Sparkles className="text-yellow-400 h-6 w-6" />} 
+        <ResultCard
+          icon={<Sparkles className="text-yellow-400 h-6 w-6" />}
           title="Affirmation Alchemist"
         >
           <blockquote className="border-l-2 border-primary pl-4 italic text-foreground/90">
@@ -81,15 +84,36 @@ export default function ResultsDisplay({ results, selectedMood }: ResultsDisplay
   );
 }
 
-const ResultCard = ({ icon, title, children, footer }: { icon: React.ReactNode; title: string; children: React.ReactNode; footer?: React.ReactNode | null }) => (
-  <Card className="flex flex-col bg-card/80 backdrop-blur-sm">
-    <CardHeader className="flex flex-row items-center gap-4 space-y-0 pb-2">
-      {icon}
-      <CardTitle className="text-xl font-headline">{title}</CardTitle>
-    </CardHeader>
-    <CardContent className="flex-grow">
-      {children}
-    </CardContent>
-    {footer && <CardFooter className="pt-0">{footer}</CardFooter>}
-  </Card>
-);
+const ResultCard = ({ icon, title, url, children }: { icon: React.ReactNode; title: string; url?: string | null; children: React.ReactNode; }) => {
+  const CardComponent = url ? 'a' : 'div';
+  const cardProps = url
+    ? {
+        href: url,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        className: 'hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-1 transition-all',
+      }
+    : {};
+
+  return (
+    <CardComponent {...cardProps}>
+      <Card className="flex flex-col bg-card/80 backdrop-blur-sm h-full">
+        <CardHeader className="flex flex-row items-center gap-4 space-y-0 pb-2">
+          {icon}
+          <CardTitle className="text-xl font-headline">{title}</CardTitle>
+          {url && <ArrowUpRight className="h-4 w-4 text-muted-foreground" />}
+        </CardHeader>
+        <CardContent className="flex-grow">
+          {children}
+        </CardContent>
+        {url && (
+            <CardFooter>
+                <CardDescription className="text-xs">
+                    Click to open in a new tab
+                </CardDescription>
+            </CardFooter>
+        )}
+      </Card>
+    </CardComponent>
+  );
+};
