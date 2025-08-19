@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'VibeVerse',
+  title: 'Mood Meals',
   description: 'Transform your mood with AI-powered music, meals, and motivation.',
 };
 

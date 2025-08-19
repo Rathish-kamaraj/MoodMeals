@@ -25,11 +25,11 @@ export default function ResultsDisplay({ results, selectedMood }: ResultsDisplay
   const handleShare = () => {
     if (!selectedMood || !results) return;
 
-    const shareText = `Feeling ${selectedMood}, and VibeVerse suggested:\n\n🎵 Music: ${results.music.playlistDescription}\n🍴 Meal: ${results.meal.mealSuggestion}\n✨ Vibe: "${results.affirmation.affirmation}"\n\nCheck out VibeVerse!`;
+    const shareText = `Feeling ${selectedMood}, and Mood Meals suggested:\n\n🎵 Music: ${results.music.playlistDescription}\n🍴 Meal: ${results.meal.mealSuggestion}\n✨ Vibe: "${results.affirmation.affirmation}"\n\nCheck out Mood Meals!`;
     
     if (navigator.share) {
       navigator.share({
-        title: 'My VibeVerse Recommendation',
+        title: 'My Mood Meals Recommendation',
         text: shareText,
         url: window.location.href,
       }).catch(console.error);
